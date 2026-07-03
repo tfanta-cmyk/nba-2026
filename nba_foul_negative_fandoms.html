@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Most Foul-Mouthed &amp; Negative NBA Fandoms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0D12;
+    --panel:#12151C;
+    --panel2:#171B24;
+    --line: rgba(236,233,225,0.10);
+    --line-strong: rgba(236,233,225,0.18);
+    --chalk:#ECE9E1;
+    --dim:#8A93A6;
+    --orange:#FF6A3D;
+    --orange-dim: rgba(255,106,61,0.18);
+    --foul:#E23B4E;
+    --foul-dim: rgba(226,59,78,0.16);
+    --green:#3DDC97;
+    --green-dim: rgba(61,220,151,0.16);
+    --gold:#FFC145;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:transparent;}
+  .wrap{
+    width:100%;
+    max-width:900px;
+    margin:0 auto;
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(255,106,61,0.10), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, rgba(61,220,151,0.06), transparent 55%),
+      var(--ink);
+    color:var(--chalk);
+    font-family:'Inter',sans-serif;
+    border:1px solid var(--line-strong);
+    border-radius:14px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* court line texture */
+  .court-lines{
+    position:absolute; inset:0; pointer-events:none; opacity:0.05;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 39px, var(--chalk) 39px 40px);
+  }
+  .center-ball{
+    position:absolute;
+    top:-140px; right:-140px;
+    width:340px; height:340px;
+    border-radius:50%;
+    border:2px solid rgba(255,106,61,0.14);
+    pointer-events:none;
+  }
+  .center-ball:before, .center-ball:after{
+    content:"";
+    position:absolute; inset:0;
+  }
+  .center-ball .seam{
+    position:absolute; border:2px solid rgba(255,106,61,0.14); border-radius:50%;
+  }
+  .seam.v{ left:50%; top:0; bottom:0; width:0; border-left:2px solid rgba(255,106,61,0.14); border-radius:0;}
+  .seam.arc1{ width:340px; height:340px; border-radius:50%; clip-path: inset(0 0 0 165px); }
+
+  header{
+    position:relative; z-index:2;
+    padding:34px 34px 22px;
+    border-bottom:1px solid var(--line);
+  }
+  h1{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    font-size:42px;
+    line-height:0.98;
+    letter-spacing:0.5px;
+    margin:0 0 8px;
+  }
+  h1 .white{color:var(--chalk);}
+  h1 .accent{color:var(--foul);}
+  .sub{
+    font-size:14px; color:var(--dim); max-width:580px; line-height:1.5;
+  }
+
+  .switch-label{
+    position:relative; z-index:2;
+    font-family:'Space Mono',monospace;
+    font-size:15px; letter-spacing:1.8px; text-transform:uppercase;
+    color:var(--chalk); font-weight:700;
+    padding:20px 34px 0;
+  }
+
+  nav.tabs{
+    position:relative; z-index:2;
+    display:flex; flex-wrap:wrap; gap:8px;
+    padding:10px 34px 0;
+  }
+  .tab{
+    font-family:'Space Mono',monospace;
+    font-size:11.5px; letter-spacing:1.4px; text-transform:uppercase;
+    font-weight:700;
+    color:var(--dim);
+    background:var(--panel2);
+    border:1px solid var(--line-strong);
+    padding:9px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .18s ease;
+    user-select:none;
+  }
+  .tab:hover{ color:var(--chalk); border-color:rgba(236,233,225,0.3); }
+  .tab.active{
+    color:var(--ink);
+    background:var(--chalk);
+    border-color:var(--chalk);
+  }
+  .tab.active[data-tone="foul"]{ background:var(--foul); color:#fff; border-color:var(--foul);}
+  .tab.active[data-tone="neg"]{ background:var(--foul); color:#fff; border-color:var(--foul);}
+  .tab.active[data-tone="pos"]{ background:var(--green); color:#08160f; border-color:var(--green);}
+  .tab.active[data-tone="polite"]{ background:var(--green); color:#08160f; border-color:var(--green);}
+  .tab.active[data-tone="kw"]{ background:var(--orange); color:#1a0a03; border-color:var(--orange);}
+
+  .panel-meta{
+    position:relative; z-index:2;
+    padding:20px 34px 0;
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'Space Mono',monospace;
+  }
+  .panel-title{ font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:var(--chalk); font-weight:700;}
+  .panel-note{ font-size:11px; color:var(--dim);}
+
+  main{ position:relative; z-index:2; padding:14px 34px 6px; }
+
+  .row{
+    display:grid;
+    grid-template-columns:34px 1fr 84px;
+    align-items:center;
+    gap:14px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .row:last-child{border-bottom:none;}
+  .rank{
+    font-family:'Space Mono',monospace;
+    font-weight:700; font-size:13px;
+    color:var(--dim);
+    width:34px; height:24px;
+    display:flex; align-items:center; justify-content:center;
+    border-radius:4px;
+  }
+  .row.top .rank{
+    background:var(--foul); color:#fff;
+  }
+  .row.top.pos .rank, .row.top.polite .rank{
+    background:var(--green); color:#08160f;
+  }
+  .team-line{ min-width:0; }
+  .team-name{
+    font-size:14.5px; font-weight:600; letter-spacing:0.2px;
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:5px;
+  }
+  .row.top .team-name{ font-weight:800; }
+  .flame{ font-size:11px; }
+  .bar-track{
+    position:relative;
+    height:9px; border-radius:5px;
+    background:rgba(236,233,225,0.07);
+    overflow:hidden;
+  }
+  .bar-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    border-radius:5px;
+    background:linear-gradient(90deg, var(--foul), #ff7a52);
+    transition:width .5s ease;
+  }
+  .bar-fill.pos, .bar-fill.polite{
+    background:linear-gradient(90deg, #2bb989, var(--green));
+  }
+  .pct{
+    font-family:'Space Mono',monospace;
+    font-weight:700; font-size:15px; text-align:right;
+    color:var(--chalk);
+  }
+  .row.top .pct{ color:var(--foul); }
+  .row.top.pos .pct, .row.top.polite .pct{ color:var(--green); }
+  .subtxt{
+    font-family:'Space Mono',monospace;
+    font-size:10px; color:var(--dim); text-align:right;
+  }
+
+  /* keyword list */
+  .kw-grid{
+    display:flex;
+    flex-direction:column;
+  }
+  .kw-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:11px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .kw-team{ font-size:14px; font-weight:600; }
+  .kw-word-wrap{ display:flex; align-items:center; gap:16px; }
+  .kw-word{
+    font-family:'Space Mono',monospace;
+    font-weight:700; font-size:13px;
+    color:var(--orange);
+    background:var(--orange-dim);
+    border:1px solid rgba(255,106,61,0.35);
+    padding:3px 9px;
+    border-radius:5px;
+  }
+  .kw-count-wrap{ text-align:right; min-width:60px; }
+  .kw-count-label{
+    font-family:'Space Mono',monospace;
+    font-size:9px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--dim);
+  }
+  .kw-count{
+    font-family:'Space Mono',monospace;
+    font-size:13px; color:var(--chalk); font-weight:700;
+  }
+
+  footer{
+    position:relative; z-index:2;
+    padding:20px 34px 26px;
+    display:flex; align-items:center; justify-content:space-between;
+    margin-top:8px;
+  }
+  .footer-line{
+    font-family:'Space Mono',monospace;
+    font-size:10px; color:var(--dim); letter-spacing:0.5px;
+  }
+  .brand{
+    font-family:'Anton',sans-serif;
+    font-size:15px; letter-spacing:0.5px;
+    color:var(--chalk);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .ball{
+    width:14px;height:14px;border-radius:50%;
+    background:var(--orange);
+    position:relative;
+  }
+  .brand .ball:before{
+    content:"";position:absolute; left:50%; top:0; bottom:0; width:1.5px; background:#1a0a03; opacity:0.55;
+  }
+  .brand .ball:after{
+    content:"";position:absolute; top:50%; left:0; right:0; height:1.5px; background:#1a0a03; opacity:0.55;
+  }
+
+  .trophy{ font-size:14px; }
+
+  @media (max-width:560px){
+    h1{ font-size:30px; }
+    header, .switch-label, nav.tabs, .panel-meta, main, footer{ padding-left:18px; padding-right:18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap" id="card">
+  <div class="court-lines"></div>
+  <div class="center-ball"><div class="seam v"></div></div>
+
+  <header>
+    <h1><span class="white">Data Analysis:</span> <span class="accent">The Most Foul-Mouthed &amp; Negative NBA Fandoms</span></h1>
+    <p class="sub" id="subCopy">Based on an analysis of 1.6 million fan comments on the subreddits of all 30 NBA fandoms from the last 12 months.</p>
+  </header>
+
+  <div class="switch-label">Switch between sections to explore the full report</div>
+
+  <nav class="tabs" id="tabs">
+    <div class="tab active" data-tone="foul" data-view="vulgar">The Most Foul-Mouthed Fandoms</div>
+    <div class="tab" data-tone="neg" data-view="negative">The Most Negative Fandoms</div>
+    <div class="tab" data-tone="kw" data-view="keywords">The Most Popular Swear Words Per Fandom</div>
+    <div class="tab" data-tone="pos" data-view="positive">The Most Positive Fandoms</div>
+    <div class="tab" data-tone="polite" data-view="polite">The Most Polite Fandoms</div>
+  </nav>
+
+  <div class="panel-meta">
+    <span class="panel-title" id="panelTitle">Ranked by % of comments containing profanity</span>
+    <span class="panel-note" id="panelNote">High &rarr; Low</span>
+  </div>
+
+  <main id="main"></main>
+
+  <footer>
+    <span class="footer-line">Final date of analysis: July 2026</span>
+    <span class="brand"><span class="ball"></span>ActionNetwork.com</span>
+  </footer>
+</div>
+
+<script>
+const DATA = {"vulgar": [{"team": "Philadelphia 76ers", "vulgar_pct": 10.5008136, "vulgar_count": 5808, "total": 55310}, {"team": "Houston Rockets", "vulgar_pct": 8.892062844, "vulgar_count": 4358, "total": 49010}, {"team": "Atlanta Hawks", "vulgar_pct": 8.803353659, "vulgar_count": 4389, "total": 49856}, {"team": "Miami Heat", "vulgar_pct": 8.671061279, "vulgar_count": 4354, "total": 50213}, {"team": "Boston Celtics", "vulgar_pct": 8.668338844, "vulgar_count": 7603, "total": 87710}, {"team": "Phoenix Suns", "vulgar_pct": 8.374764044, "vulgar_count": 6300, "total": 75226}, {"team": "Oklahoma City Thunder", "vulgar_pct": 8.314711738, "vulgar_count": 4093, "total": 49226}, {"team": "Denver Nuggets", "vulgar_pct": 8.223763047, "vulgar_count": 9951, "total": 121003}, {"team": "Memphis Grizzlies", "vulgar_pct": 8.218508448, "vulgar_count": 2690, "total": 32731}, {"team": "New York Knicks", "vulgar_pct": 7.992037095, "vulgar_count": 3292, "total": 41191}, {"team": "Detroit Pistons", "vulgar_pct": 7.931734905, "vulgar_count": 3983, "total": 50216}, {"team": "Minnesota Timberwolves", "vulgar_pct": 7.867312935, "vulgar_count": 5194, "total": 66020}, {"team": "Los Angeles Lakers", "vulgar_pct": 7.721895134, "vulgar_count": 5561, "total": 72016}, {"team": "New Orleans Pelicans", "vulgar_pct": 7.702565744, "vulgar_count": 2888, "total": 37494}, {"team": "Sacramento Kings", "vulgar_pct": 7.59675884, "vulgar_count": 3272, "total": 43071}, {"team": "San Antonio Spurs", "vulgar_pct": 7.582691908, "vulgar_count": 2916, "total": 38456}, {"team": "Los Angeles Clippers", "vulgar_pct": 7.494688515, "vulgar_count": 3069, "total": 40949}, {"team": "Orlando Magic", "vulgar_pct": 7.471581174, "vulgar_count": 5015, "total": 67121}, {"team": "Toronto Raptors", "vulgar_pct": 7.378984652, "vulgar_count": 5375, "total": 72842}, {"team": "Cleveland Cavaliers", "vulgar_pct": 7.352878841, "vulgar_count": 5204, "total": 70775}, {"team": "Indiana Pacers", "vulgar_pct": 7.325832609, "vulgar_count": 2611, "total": 35641}, {"team": "Dallas Mavericks", "vulgar_pct": 7.302846477, "vulgar_count": 3130, "total": 42860}, {"team": "Milwaukee Bucks", "vulgar_pct": 7.288796359, "vulgar_count": 3571, "total": 48993}, {"team": "Golden State Warriors", "vulgar_pct": 6.844021503, "vulgar_count": 5207, "total": 76081}, {"team": "Portland Trail Blazers", "vulgar_pct": 6.621233733, "vulgar_count": 3760, "total": 56787}, {"team": "Chicago Bulls", "vulgar_pct": 6.457739791, "vulgar_count": 4692, "total": 72657}, {"team": "Charlotte Hornets", "vulgar_pct": 6.164537099, "vulgar_count": 3850, "total": 62454}, {"team": "Brooklyn Nets", "vulgar_pct": 5.531798433, "vulgar_count": 1617, "total": 29231}, {"team": "Washington Wizards", "vulgar_pct": 5.345225873, "vulgar_count": 1666, "total": 31168}, {"team": "Utah Jazz", "vulgar_pct": 5.191559366, "vulgar_count": 1641, "total": 31609}], "polite": [{"team": "Utah Jazz", "vulgar_pct": 5.191559366, "vulgar_count": 1641, "total": 31609}, {"team": "Washington Wizards", "vulgar_pct": 5.345225873, "vulgar_count": 1666, "total": 31168}, {"team": "Brooklyn Nets", "vulgar_pct": 5.531798433, "vulgar_count": 1617, "total": 29231}, {"team": "Charlotte Hornets", "vulgar_pct": 6.164537099, "vulgar_count": 3850, "total": 62454}, {"team": "Chicago Bulls", "vulgar_pct": 6.457739791, "vulgar_count": 4692, "total": 72657}, {"team": "Portland Trail Blazers", "vulgar_pct": 6.621233733, "vulgar_count": 3760, "total": 56787}, {"team": "Golden State Warriors", "vulgar_pct": 6.844021503, "vulgar_count": 5207, "total": 76081}, {"team": "Milwaukee Bucks", "vulgar_pct": 7.288796359, "vulgar_count": 3571, "total": 48993}, {"team": "Dallas Mavericks", "vulgar_pct": 7.302846477, "vulgar_count": 3130, "total": 42860}, {"team": "Indiana Pacers", "vulgar_pct": 7.325832609, "vulgar_count": 2611, "total": 35641}, {"team": "Cleveland Cavaliers", "vulgar_pct": 7.352878841, "vulgar_count": 5204, "total": 70775}, {"team": "Toronto Raptors", "vulgar_pct": 7.378984652, "vulgar_count": 5375, "total": 72842}, {"team": "Orlando Magic", "vulgar_pct": 7.471581174, "vulgar_count": 5015, "total": 67121}, {"team": "Los Angeles Clippers", "vulgar_pct": 7.494688515, "vulgar_count": 3069, "total": 40949}, {"team": "San Antonio Spurs", "vulgar_pct": 7.582691908, "vulgar_count": 2916, "total": 38456}, {"team": "Sacramento Kings", "vulgar_pct": 7.59675884, "vulgar_count": 3272, "total": 43071}, {"team": "New Orleans Pelicans", "vulgar_pct": 7.702565744, "vulgar_count": 2888, "total": 37494}, {"team": "Los Angeles Lakers", "vulgar_pct": 7.721895134, "vulgar_count": 5561, "total": 72016}, {"team": "Minnesota Timberwolves", "vulgar_pct": 7.867312935, "vulgar_count": 5194, "total": 66020}, {"team": "Detroit Pistons", "vulgar_pct": 7.931734905, "vulgar_count": 3983, "total": 50216}, {"team": "New York Knicks", "vulgar_pct": 7.992037095, "vulgar_count": 3292, "total": 41191}, {"team": "Memphis Grizzlies", "vulgar_pct": 8.218508448, "vulgar_count": 2690, "total": 32731}, {"team": "Denver Nuggets", "vulgar_pct": 8.223763047, "vulgar_count": 9951, "total": 121003}, {"team": "Oklahoma City Thunder", "vulgar_pct": 8.314711738, "vulgar_count": 4093, "total": 49226}, {"team": "Phoenix Suns", "vulgar_pct": 8.374764044, "vulgar_count": 6300, "total": 75226}, {"team": "Boston Celtics", "vulgar_pct": 8.668338844, "vulgar_count": 7603, "total": 87710}, {"team": "Miami Heat", "vulgar_pct": 8.671061279, "vulgar_count": 4354, "total": 50213}, {"team": "Atlanta Hawks", "vulgar_pct": 8.803353659, "vulgar_count": 4389, "total": 49856}, {"team": "Houston Rockets", "vulgar_pct": 8.892062844, "vulgar_count": 4358, "total": 49010}, {"team": "Philadelphia 76ers", "vulgar_pct": 10.5008136, "vulgar_count": 5808, "total": 55310}], "negative": [{"team": "Philadelphia 76ers", "neg": 31.66877599, "pos": 41.11553065, "neu": 27.21569336, "total": 55310, "neg_count": 17516, "pos_count": 22741}, {"team": "Houston Rockets", "neg": 31.34666395, "pos": 39.908182, "neu": 28.74515405, "total": 49010, "neg_count": 15363, "pos_count": 19559}, {"team": "Orlando Magic", "neg": 31.11097868, "pos": 40.61471075, "neu": 28.27431057, "total": 67121, "neg_count": 20882, "pos_count": 27261}, {"team": "Cleveland Cavaliers", "neg": 30.65347934, "pos": 41.37760509, "neu": 27.96891558, "total": 70775, "neg_count": 21695, "pos_count": 29285}, {"team": "New Orleans Pelicans", "neg": 30.61289806, "pos": 42.34010775, "neu": 27.04699419, "total": 37494, "neg_count": 11478, "pos_count": 15875}, {"team": "Boston Celtics", "neg": 30.49937293, "pos": 44.92760233, "neu": 24.57302474, "total": 87710, "neg_count": 26751, "pos_count": 39406}, {"team": "Minnesota Timberwolves", "neg": 29.9591033, "pos": 41.62526507, "neu": 28.41563163, "total": 66020, "neg_count": 19779, "pos_count": 27481}, {"team": "Phoenix Suns", "neg": 29.64134741, "pos": 40.85555526, "neu": 29.50309733, "total": 75226, "neg_count": 22298, "pos_count": 30734}, {"team": "Detroit Pistons", "neg": 28.9330094, "pos": 43.52596782, "neu": 27.54102278, "total": 50216, "neg_count": 14529, "pos_count": 21857}, {"team": "Oklahoma City Thunder", "neg": 28.87904766, "pos": 40.73660261, "neu": 30.38434973, "total": 49226, "neg_count": 14216, "pos_count": 20053}, {"team": "Atlanta Hawks", "neg": 28.65853659, "pos": 42.85943517, "neu": 28.48202824, "total": 49856, "neg_count": 14288, "pos_count": 21368}, {"team": "Denver Nuggets", "neg": 28.20921795, "pos": 38.46929415, "neu": 33.3214879, "total": 121003, "neg_count": 34134, "pos_count": 46549}, {"team": "Miami Heat", "neg": 27.92902236, "pos": 44.39686934, "neu": 27.6741083, "total": 50213, "neg_count": 14024, "pos_count": 22293}, {"team": "Los Angeles Clippers", "neg": 27.82241325, "pos": 43.97421182, "neu": 28.20337493, "total": 40949, "neg_count": 11393, "pos_count": 18007}, {"team": "Milwaukee Bucks", "neg": 27.53862797, "pos": 45.22686914, "neu": 27.23450289, "total": 48993, "neg_count": 13492, "pos_count": 22158}, {"team": "Portland Trail Blazers", "neg": 27.28969659, "pos": 44.25836899, "neu": 28.45193442, "total": 56787, "neg_count": 15497, "pos_count": 25133}, {"team": "Toronto Raptors", "neg": 27.10386865, "pos": 43.04384833, "neu": 29.85228302, "total": 72842, "neg_count": 19743, "pos_count": 31354}, {"team": "Sacramento Kings", "neg": 26.51668176, "pos": 46.70427898, "neu": 26.77903926, "total": 43071, "neg_count": 11421, "pos_count": 20116}, {"team": "Los Angeles Lakers", "neg": 26.48716952, "pos": 48.72389469, "neu": 24.78893579, "total": 72016, "neg_count": 19075, "pos_count": 35089}, {"team": "Charlotte Hornets", "neg": 26.31857047, "pos": 42.48086592, "neu": 31.20056361, "total": 62454, "neg_count": 16437, "pos_count": 26531}, {"team": "Golden State Warriors", "neg": 25.85796717, "pos": 44.6326941, "neu": 29.50933873, "total": 76081, "neg_count": 19673, "pos_count": 33957}, {"team": "Memphis Grizzlies", "neg": 25.58125325, "pos": 47.30072408, "neu": 27.11802267, "total": 32731, "neg_count": 8373, "pos_count": 15482}, {"team": "Chicago Bulls", "neg": 25.34649105, "pos": 48.25137289, "neu": 26.40213606, "total": 72657, "neg_count": 18416, "pos_count": 35058}, {"team": "Indiana Pacers", "neg": 25.20411885, "pos": 50.0659353, "neu": 24.72994585, "total": 35641, "neg_count": 8983, "pos_count": 17844}, {"team": "Dallas Mavericks", "neg": 25.12832478, "pos": 48.39010733, "neu": 26.4815679, "total": 42860, "neg_count": 10770, "pos_count": 20740}, {"team": "Brooklyn Nets", "neg": 24.81269885, "pos": 51.86616948, "neu": 23.32113168, "total": 29231, "neg_count": 7253, "pos_count": 15161}, {"team": "San Antonio Spurs", "neg": 24.70875806, "pos": 41.32255045, "neu": 33.96869149, "total": 38456, "neg_count": 9502, "pos_count": 15891}, {"team": "New York Knicks", "neg": 23.19438712, "pos": 43.49979364, "neu": 33.30581923, "total": 41191, "neg_count": 9554, "pos_count": 17918}, {"team": "Utah Jazz", "neg": 22.90486887, "pos": 52.91530893, "neu": 24.1798222, "total": 31609, "neg_count": 7240, "pos_count": 16726}, {"team": "Washington Wizards", "neg": 21.9937115, "pos": 50.79568789, "neu": 27.21060062, "total": 31168, "neg_count": 6855, "pos_count": 15832}], "positive": [{"team": "Utah Jazz", "neg": 22.90486887, "pos": 52.91530893, "neu": 24.1798222, "total": 31609, "neg_count": 7240, "pos_count": 16726}, {"team": "Brooklyn Nets", "neg": 24.81269885, "pos": 51.86616948, "neu": 23.32113168, "total": 29231, "neg_count": 7253, "pos_count": 15161}, {"team": "Washington Wizards", "neg": 21.9937115, "pos": 50.79568789, "neu": 27.21060062, "total": 31168, "neg_count": 6855, "pos_count": 15832}, {"team": "Indiana Pacers", "neg": 25.20411885, "pos": 50.0659353, "neu": 24.72994585, "total": 35641, "neg_count": 8983, "pos_count": 17844}, {"team": "Los Angeles Lakers", "neg": 26.48716952, "pos": 48.72389469, "neu": 24.78893579, "total": 72016, "neg_count": 19075, "pos_count": 35089}, {"team": "Dallas Mavericks", "neg": 25.12832478, "pos": 48.39010733, "neu": 26.4815679, "total": 42860, "neg_count": 10770, "pos_count": 20740}, {"team": "Chicago Bulls", "neg": 25.34649105, "pos": 48.25137289, "neu": 26.40213606, "total": 72657, "neg_count": 18416, "pos_count": 35058}, {"team": "Memphis Grizzlies", "neg": 25.58125325, "pos": 47.30072408, "neu": 27.11802267, "total": 32731, "neg_count": 8373, "pos_count": 15482}, {"team": "Sacramento Kings", "neg": 26.51668176, "pos": 46.70427898, "neu": 26.77903926, "total": 43071, "neg_count": 11421, "pos_count": 20116}, {"team": "Milwaukee Bucks", "neg": 27.53862797, "pos": 45.22686914, "neu": 27.23450289, "total": 48993, "neg_count": 13492, "pos_count": 22158}, {"team": "Boston Celtics", "neg": 30.49937293, "pos": 44.92760233, "neu": 24.57302474, "total": 87710, "neg_count": 26751, "pos_count": 39406}, {"team": "Golden State Warriors", "neg": 25.85796717, "pos": 44.6326941, "neu": 29.50933873, "total": 76081, "neg_count": 19673, "pos_count": 33957}, {"team": "Miami Heat", "neg": 27.92902236, "pos": 44.39686934, "neu": 27.6741083, "total": 50213, "neg_count": 14024, "pos_count": 22293}, {"team": "Portland Trail Blazers", "neg": 27.28969659, "pos": 44.25836899, "neu": 28.45193442, "total": 56787, "neg_count": 15497, "pos_count": 25133}, {"team": "Los Angeles Clippers", "neg": 27.82241325, "pos": 43.97421182, "neu": 28.20337493, "total": 40949, "neg_count": 11393, "pos_count": 18007}, {"team": "Detroit Pistons", "neg": 28.9330094, "pos": 43.52596782, "neu": 27.54102278, "total": 50216, "neg_count": 14529, "pos_count": 21857}, {"team": "New York Knicks", "neg": 23.19438712, "pos": 43.49979364, "neu": 33.30581923, "total": 41191, "neg_count": 9554, "pos_count": 17918}, {"team": "Toronto Raptors", "neg": 27.10386865, "pos": 43.04384833, "neu": 29.85228302, "total": 72842, "neg_count": 19743, "pos_count": 31354}, {"team": "Atlanta Hawks", "neg": 28.65853659, "pos": 42.85943517, "neu": 28.48202824, "total": 49856, "neg_count": 14288, "pos_count": 21368}, {"team": "Charlotte Hornets", "neg": 26.31857047, "pos": 42.48086592, "neu": 31.20056361, "total": 62454, "neg_count": 16437, "pos_count": 26531}, {"team": "New Orleans Pelicans", "neg": 30.61289806, "pos": 42.34010775, "neu": 27.04699419, "total": 37494, "neg_count": 11478, "pos_count": 15875}, {"team": "Minnesota Timberwolves", "neg": 29.9591033, "pos": 41.62526507, "neu": 28.41563163, "total": 66020, "neg_count": 19779, "pos_count": 27481}, {"team": "Cleveland Cavaliers", "neg": 30.65347934, "pos": 41.37760509, "neu": 27.96891558, "total": 70775, "neg_count": 21695, "pos_count": 29285}, {"team": "San Antonio Spurs", "neg": 24.70875806, "pos": 41.32255045, "neu": 33.96869149, "total": 38456, "neg_count": 9502, "pos_count": 15891}, {"team": "Philadelphia 76ers", "neg": 31.66877599, "pos": 41.11553065, "neu": 27.21569336, "total": 55310, "neg_count": 17516, "pos_count": 22741}, {"team": "Phoenix Suns", "neg": 29.64134741, "pos": 40.85555526, "neu": 29.50309733, "total": 75226, "neg_count": 22298, "pos_count": 30734}, {"team": "Oklahoma City Thunder", "neg": 28.87904766, "pos": 40.73660261, "neu": 30.38434973, "total": 49226, "neg_count": 14216, "pos_count": 20053}, {"team": "Orlando Magic", "neg": 31.11097868, "pos": 40.61471075, "neu": 28.27431057, "total": 67121, "neg_count": 20882, "pos_count": 27261}, {"team": "Houston Rockets", "neg": 31.34666395, "pos": 39.908182, "neu": 28.74515405, "total": 49010, "neg_count": 15363, "pos_count": 19559}, {"team": "Denver Nuggets", "neg": 28.20921795, "pos": 38.46929415, "neu": 33.3214879, "total": 121003, "neg_count": 34134, "pos_count": 46549}], "keywords": [{"team": "Atlanta Hawks", "word": "f**k", "count": 1383}, {"team": "Boston Celtics", "word": "sh*t", "count": 2412}, {"team": "Brooklyn Nets", "word": "sh*t", "count": 481}, {"team": "Charlotte Hornets", "word": "sh*t", "count": 1192}, {"team": "Chicago Bulls", "word": "sh*t", "count": 1483}, {"team": "Cleveland Cavaliers", "word": "sh*t", "count": 1682}, {"team": "Dallas Mavericks", "word": "f**k", "count": 932}, {"team": "Denver Nuggets", "word": "sh*t", "count": 3228}, {"team": "Detroit Pistons", "word": "sh*t", "count": 1234}, {"team": "Golden State Warriors", "word": "sh*t", "count": 1593}, {"team": "Houston Rockets", "word": "sh*t", "count": 1403}, {"team": "Indiana Pacers", "word": "f**k", "count": 796}, {"team": "Los Angeles Clippers", "word": "sh*t", "count": 924}, {"team": "Los Angeles Lakers", "word": "sh*t", "count": 1749}, {"team": "Memphis Grizzlies", "word": "sh*t", "count": 861}, {"team": "Miami Heat", "word": "sh*t", "count": 1378}, {"team": "Milwaukee Bucks", "word": "sh*t", "count": 1143}, {"team": "Minnesota Timberwolves", "word": "sh*t", "count": 1675}, {"team": "New Orleans Pelicans", "word": "sh*t", "count": 904}, {"team": "New York Knicks", "word": "sh*t", "count": 995}, {"team": "Oklahoma City Thunder", "word": "sh*t", "count": 1435}, {"team": "Orlando Magic", "word": "sh*t", "count": 1654}, {"team": "Philadelphia 76ers", "word": "f**k", "count": 1756}, {"team": "Phoenix Suns", "word": "sh*t", "count": 1852}, {"team": "Portland Trail Blazers", "word": "sh*t", "count": 1018}, {"team": "Sacramento Kings", "word": "sh*t", "count": 947}, {"team": "San Antonio Spurs", "word": "f**k", "count": 985}, {"team": "Toronto Raptors", "word": "f**k", "count": 1448}, {"team": "Utah Jazz", "word": "sh*t", "count": 436}, {"team": "Washington Wizards", "word": "sh*t", "count": 516}]};
+
+const CONFIG = {
+  vulgar:   { title: "Ranked by % of comments containing profanity", note: "High → Low" },
+  negative: { title: "Ranked by % of negative-sentiment comments", note: "High → Low" },
+  keywords: { title: "Most common swear word per fandom", note: "A → Z" },
+  positive: { title: "Ranked by % of positive-sentiment comments", note: "High → Low" },
+  polite:   { title: "Ranked by % of comments containing profanity", note: "Low → High" }
+};
+
+const TROPHIES = ["🥇","🥈","🥉"];
+
+function fmtPct(n){ return n.toFixed(2) + "%"; }
+
+function renderList(view){
+  const rows = DATA[view];
+  const isPct = view !== "keywords";
+  let maxVal = 0;
+  if(view==="vulgar" || view==="polite") maxVal = Math.max(...rows.map(r=>r.vulgar_pct));
+  if(view==="negative") maxVal = Math.max(...rows.map(r=>r.neg));
+  if(view==="positive") maxVal = Math.max(...rows.map(r=>r.pos));
+
+  let html = "";
+  rows.forEach((r, i) => {
+    const rank = i+1;
+    const isTop = rank <= 3;
+    let val, subLabel, subCount;
+    if(view==="vulgar" || view==="polite"){ val = r.vulgar_pct; subCount = r.vulgar_count; subLabel = "vulgar comments"; }
+    if(view==="negative"){ val = r.neg; subCount = r.neg_count; subLabel = "negative comments"; }
+    if(view==="positive"){ val = r.pos; subCount = r.pos_count; subLabel = "positive comments"; }
+    const toneClass = (view==="positive" || view==="polite") ? "pos" : "";
+    const width = (val/maxVal*100).toFixed(1);
+    html += `
+      <div class="row ${isTop ? 'top '+toneClass : ''}">
+        <div class="rank">${isTop ? '<span class="trophy">'+TROPHIES[rank-1]+'</span>' : rank}</div>
+        <div class="team-line">
+          <div class="team-name">${r.team}</div>
+          <div class="bar-track"><div class="bar-fill ${toneClass}" style="width:${width}%"></div></div>
+        </div>
+        <div>
+          <div class="pct">${fmtPct(val)}</div>
+          <div class="subtxt">${subCount.toLocaleString()} ${subLabel}</div>
+        </div>
+      </div>`;
+  });
+  return html;
+}
+
+function renderKeywords(){
+  const rows = DATA.keywords;
+  let html = '<div class="kw-grid">';
+  rows.forEach(r => {
+    html += `
+      <div class="kw-row">
+        <div class="kw-team">${r.team}</div>
+        <div class="kw-word-wrap">
+          <span class="kw-word">${r.word}</span>
+          <div class="kw-count-wrap">
+            <div class="kw-count-label">Count</div>
+            <div class="kw-count">${r.count.toLocaleString()}</div>
+          </div>
+        </div>
+      </div>`;
+  });
+  html += '</div>';
+  return html;
+}
+
+function setView(view){
+  const cfg = CONFIG[view];
+  document.getElementById('panelTitle').textContent = cfg.title;
+  document.getElementById('panelNote').textContent = cfg.note;
+  document.getElementById('main').innerHTML = view === "keywords" ? renderKeywords() : renderList(view);
+
+  document.querySelectorAll('.tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === view);
+  });
+}
+
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => setView(t.dataset.view));
+});
+
+setView('vulgar');
+</script>
+
+</body>
+</html>
